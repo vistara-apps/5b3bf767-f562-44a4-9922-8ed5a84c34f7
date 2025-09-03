@@ -10,7 +10,7 @@ const tipButtonVariants = cva(
     variants: {
       variant: {
         default: 'btn-primary hover:scale-105',
-        processing: 'bg-surface text-text-secondary cursor-not-allowed',
+        pending: 'bg-surface text-text-secondary cursor-not-allowed',
         success: 'bg-accent text-black',
       },
     },
@@ -21,7 +21,7 @@ const tipButtonVariants = cva(
 );
 
 interface TipButtonProps {
-  variant: 'default' | 'processing' | 'success';
+  variant: 'default' | 'pending' | 'success';
   onClick: () => void;
   disabled?: boolean;
 }
@@ -29,7 +29,7 @@ interface TipButtonProps {
 export function TipButton({ variant, onClick, disabled }: TipButtonProps) {
   const getIcon = () => {
     switch (variant) {
-      case 'processing':
+      case 'pending':
         return <Loader2 className="w-4 h-4 animate-spin" />;
       case 'success':
         return <Check className="w-4 h-4" />;
@@ -40,7 +40,7 @@ export function TipButton({ variant, onClick, disabled }: TipButtonProps) {
 
   const getText = () => {
     switch (variant) {
-      case 'processing':
+      case 'pending':
         return 'Processing...';
       case 'success':
         return 'Tipped!';
