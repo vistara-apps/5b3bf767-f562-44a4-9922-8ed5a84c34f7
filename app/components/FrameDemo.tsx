@@ -7,10 +7,10 @@ import { TipButton } from './TipButton';
 import { TransactionStatus } from './TransactionStatus';
 
 export function FrameDemo() {
-  const [tipState, setTipState] = useState<'default' | 'processing' | 'success'>('default');
+  const [tipState, setTipState] = useState<'default' | 'pending' | 'success'>('default');
 
   const handleTip = async () => {
-    setTipState('processing');
+    setTipState('pending');
     
     // Simulate transaction processing
     setTimeout(() => {
